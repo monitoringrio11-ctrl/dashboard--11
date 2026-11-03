@@ -199,7 +199,7 @@ const CHART_URL = API_URL + '?page=chart';
 // ============================================================
 const QUARTER_TARGETS = {
   prb:   {q1:30, q2:45, q3:60, q4:75},
-  carry: {q1:50, q2:70, q3:90, q4:100}
+  carry: {q1:50, q2:100, q3:100, q4:100}
 };
 // เกณฑ์สถานะ คิดเป็นสัดส่วนของ "เป้าไตรมาสปัจจุบัน"
 const CRIT_RATIO = 0.4;    // ต่ำกว่า 40% ของเป้า = 🔴 วิกฤต
@@ -276,7 +276,7 @@ function buildTargetTable(SD) {
   var tbody = document.getElementById('targetTableBody');
   if (!tbody || !SD) return;
   function getNote(label) {
-    if (isCarry(label)) return 'เบิกให้ครบ ห้ามมีเงินพับ';
+    if (isCarry(label)) return 'พ.ร.บ.วิธีการงบประมาณ พ.ศ. 2561: ต้องแล้วเสร็จใน Q2 (100%) หากไม่เสร็จขอขยายถึง Q4 ได้เฉพาะที่ก่อหนี้ผูกพัน/ทำ PO แล้วเท่านั้น Q4 ไม่เบิก งบถูกพับ';
     if (label.indexOf('หมุนเวียน') >= 0) return 'ใช้เป้าเดียวกับงบ พ.ร.บ.';
     if (label.indexOf('เพิ่มเติม') >= 0) return 'โอนเปลี่ยนแปลง';
     return '🔴 เส้นประแดงในกราฟ';
